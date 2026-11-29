@@ -1,6 +1,6 @@
 // Offline-Hülle: App-Dateien aus dem Cache, Adresssuche/Routen immer live
-const CACHE = "baustellen-tour-v1";
-const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png"];
+const CACHE = "baustellen-tour-v2";
+const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./header.jpg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
